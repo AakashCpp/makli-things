@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Be My Valentine 🌸</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        box-sizing: border-box;
+        font-family: "Baloo 2", cursive;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #ffd6e8, #ffeef6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      /* floating hearts */
+      .heart {
+        position: absolute;
+        font-size: 18px;
+        color: #ff7aa2;
+        animation: float 6s infinite ease-in-out;
+        opacity: 0.7;
+        z-index: 0;
+      }
+
+      @keyframes float {
+        from {
+          transform: translateY(100vh);
+        }
+        to {
+          transform: translateY(-10vh);
+        }
+      }
+
+      .container {
+        width: 90%;
+        max-width: 420px;
+        background: rgba(255, 255, 255, 0.95);
+        padding: 30px 20px 40px;
+        border-radius: 30px;
+        text-align: center;
+        box-shadow: 0 25px 50px rgba(255, 105, 180, 0.3);
+        position: relative;
+        z-index: 2;
+      }
+
+      .logo {
+        font-size: clamp(48px, 8vw, 70px);
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.1);
+        }
+      }
+
+      h1 {
+        font-size: clamp(20px, 5vw, 26px);
+        color: #ff5c8a;
+        margin: 16px 0 28px;
+        text-shadow: 2px 2px 8px rgba(255, 92, 138, 0.4);
+      }
+
+      .buttons {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        position: relative;
+      }
+
+      button {
+        padding: 10px 22px;
+        font-size: 16px;
+        border-radius: 999px;
+        border: none;
+        cursor: pointer;
+        transition: all 0.25s ease;
+      }
+
+      #yesBtn {
+        background: linear-gradient(135deg, #ff5c8a, #ff8fab);
+        color: white;
+        box-shadow: 0 8px 20px rgba(255, 92, 138, 0.5);
+      }
+
+      #yesBtn.grow {
+        transform: scale(1.25);
+      }
+
+      /* initially normal NO button */
+      #noBtn {
+        background: #f1f1f1;
+        color: #555;
+      }
+
+      /* once activated, NO becomes free & evil 😈 */
+      #noBtn.active {
+        position: fixed;
+        z-index: 3;
+      }
+
+      img {
+        max-width: 80vw;
+        max-height: 80vh;
+        border-radius: 25px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- hearts -->
+    <script>
+      for (let i = 0; i < 18; i++) {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.innerText = "💗";
+        h.style.left = Math.random() * 100 + "vw";
+        h.style.animationDuration = Math.random() * 3 + 4 + "s";
+        document.body.appendChild(h);
+      }
+    </script>
+
+    <div class="container">
+      <div class="logo">🐱💖</div>
+      <h1>Baby, will you be my Valentine? 🌸</h1>
+
+      <div class="buttons">
+        <button id="yesBtn">Yes 💕</button>
+        <button id="noBtn">No 😶</button>
+      </div>
+    </div>
+
+    <script>
+      const noBtn = document.getElementById("noBtn");
+      const yesBtn = document.getElementById("yesBtn");
+
+      let activated = false;
+
+      function moveNo() {
+        if (!activated) {
+          // first interaction → activate roaming
+          activated = true;
+          noBtn.classList.add("active");
+        }
+
+        const btnW = noBtn.offsetWidth;
+        const btnH = noBtn.offsetHeight;
+        const pad = 10;
+
+        const maxX = window.innerWidth - btnW - pad;
+        const maxY = window.innerHeight - btnH - pad;
+
+        noBtn.style.left = Math.random() * maxX + "px";
+        noBtn.style.top = Math.random() * maxY + "px";
+
+        yesBtn.classList.add("grow");
+      }
+
+      // ONLY react when user tries NO
+      noBtn.addEventListener("mouseenter", moveNo);
+      noBtn.addEventListener("touchstart", moveNo);
+      noBtn.addEventListener("click", moveNo);
+
+      yesBtn.addEventListener("click", () => {
+        document.body.innerHTML = `
+        <div style="
+          height:100vh;
+          display:flex;
+          align-items:center;
+          justify-content:center;
+          background:linear-gradient(135deg,#ffd6e8,#ffeef6);
+        ">
+          <img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExaGN2NGdobmhxcmJyMGcwdHZwcW56N2xjbHd3cnJ0NHgxbGIyYXQ1dyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/DzcTpJFqKQo1M7eqK0/giphy.gif">
+        </div>
+      `;
+      });
+    </script>
+  </body>
+</html>
